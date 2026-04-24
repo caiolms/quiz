@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Teste de QI para o mercado financeiro em 3 minutos. 15 perguntas, resultado imediato." />
+<title>Teste de QI para o mercado financeiro — Varos</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '378928825996062');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=378928825996062&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Fonts: Manrope (close web substitute for Avenir Next) + JetBrains Mono for numerals -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============ TOKENS ============ */
+  :root {
+    --green: #00B050;
+    --green-hover: #009644;
+    --green-soft: #E8F6EE;
+    --green-soft-2: #D6F0E0;
+    --red: #C00000;
+
+    --ink: #0A0A0A;
+    --ink-2: #1A1A1A;
+    --muted: #6B6B6B;
+    --muted-2: #9A9A9A;
+
+    --bg: #FAFAF8;
+    --bg-2: #FFFFFF;
+    --line: #E8E8E5;
+    --line-2: #D4D4D0;
+
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+
+    --shadow-sm: 0 1px 2px rgba(10,10,10,0.04);
+    --shadow: 0 4px 16px rgba(10,10,10,0.06), 0 1px 2px rgba(10,10,10,0.04);
+    --shadow-lg: 0 20px 40px -12px rgba(10,10,10,0.12), 0 4px 12px rgba(10,10,10,0.05);
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============ RESET ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  button { border: 0; background: none; font: inherit; cursor: pointer; color: inherit; }
+  input { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Subtle noise on background for premium feel */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ LAYOUT ============ */
+  .site-header {
+    position: relative;
+    z-index: 10;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .logo img {
+    height: 22px;
+    width: auto;
+    display: block;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px 7px 10px;
+    background: transparent;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s var(--ease);
+    margin-right: auto;
+    margin-left: 16px;
+  }
+  .back-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+    background: var(--bg-2);
+  }
+  .back-btn[hidden] { display: none; }
+  .back-btn svg { flex-shrink: 0; }
+  .header-tag {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .screen {
+    width: 100%;
+    max-width: 640px;
+    animation: fadeInUp 0.55s var(--ease) both;
+  }
+  .screen-wide { max-width: 780px; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ PROGRESS ============ */
+  .progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: transparent;
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.45s var(--ease);
+    box-shadow: 0 0 12px rgba(0,176,80,0.35);
+  }
+
+  /* ============ TYPOGRAPHY ============ */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  h1.display {
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  h1.display em {
+    font-style: normal;
+    position: relative;
+    white-space: nowrap;
+  }
+  h1.display em::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0.06em;
+    height: 0.22em;
+    background: var(--green);
+    opacity: 0.28;
+    z-index: -1;
+  }
+
+  h2.question {
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    margin: 0 0 28px;
+    color: var(--ink);
+  }
+
+  .lead {
+    font-size: clamp(16px, 1.6vw, 18px);
+    color: var(--muted);
+    line-height: 1.55;
+    margin: 0 0 36px;
+    max-width: 520px;
+  }
+  .lead-highlight {
+    color: var(--ink);
+    font-weight: 700;
+    position: relative;
+    white-space: nowrap;
+    background: linear-gradient(to top, rgba(0,176,80,0.22) 0%, rgba(0,176,80,0.22) 42%, transparent 42%, transparent 100%);
+    padding: 0 2px;
+  }
+
+  /* ============ HERO ============ */
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    margin: 32px 0 40px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-meta-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .hero-meta-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: var(--radius-sm);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    letter-spacing: -0.005em;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg-2);
+  }
+  .btn-primary:hover {
+    background: var(--ink-2);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-primary .arrow {
+    transition: transform 0.25s var(--ease);
+    display: inline-flex;
+  }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-green {
+    background: var(--green);
+    color: white;
+  }
+  .btn-green:hover {
+    background: var(--green-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,176,80,0.25);
+  }
+
+  .btn-ghost {
+    color: var(--muted);
+    padding: 12px 0;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+
+  /* ============ OPTION CARDS ============ */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .options-action {
+    margin-top: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    pointer-events: none;
+  }
+  .options-action.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .btn-next[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 22px;
+    background: var(--bg-2);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--ink);
+    transition: all 0.2s var(--ease);
+    position: relative;
+  }
+  .option:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .option-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--line-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s var(--ease);
+  }
+  .option:hover .option-letter {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .option.selected {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+  .option.selected .option-letter {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  /* ============ META ROW ON QUESTIONS ============ */
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .q-sep {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--line-2);
+  }
+  .q-tag {
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg-2);
+  }
+  .q-tag.hard { border-color: var(--line-2); color: var(--ink); }
+
+  /* ============ EXIT SCREENS ============ */
+  .exit {
+    text-align: left;
+    padding: 48px 0;
+  }
+  .exit-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 1.5px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    color: var(--muted);
+  }
+  .exit h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .exit p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 0 16px;
+  }
+  .exit p strong { color: var(--ink); font-weight: 700; }
+  .exit-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  /* ============ BRIDGE (transition between quiz and capture) ============ */
+  .bridge {
+    padding: 32px 0;
+  }
+  .bridge-check {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green-hover);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    animation: checkPop 0.6s var(--ease);
+    position: relative;
+  }
+  .bridge-check::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--green);
+    opacity: 0;
+    animation: ringPulse 1.8s ease-out infinite;
+  }
+  @keyframes checkPop {
+    0% { transform: scale(0.4); opacity: 0; }
+    60% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes ringPulse {
+    0% { transform: scale(0.9); opacity: 0.5; }
+    70% { transform: scale(1.3); opacity: 0; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+  .bridge-micro {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 16px 0 0;
+  }
+
+  /* ============ FORM (capture) ============ */
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 480px;
+    margin-top: 32px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--bg-2);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 16px;
+    color: var(--ink);
+    transition: border-color 0.2s var(--ease);
+    outline: none;
+  }
+  .field input:focus {
+    border-color: var(--green);
+  }
+  .field input::placeholder { color: var(--muted-2); }
+
+  .consent-group { margin: 4px 0 4px; }
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 0;
+    position: relative;
+  }
+  /* Input invisível mas clicável (sr-only pattern acessível) */
+  .consent input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .consent-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--line-2);
+    background: var(--bg-2);
+    margin-top: 1px;
+    transition: all 0.15s var(--ease);
+    position: relative;
+    /* Permite clique passar pro label pai, mas o visual é renderizado aqui */
+    pointer-events: none;
+  }
+  .consent-box::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.15s var(--ease);
+  }
+  .consent:hover .consent-box {
+    border-color: var(--ink);
+  }
+  .consent input:checked ~ .consent-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .consent input:checked ~ .consent-box::after {
+    transform: rotate(45deg) scale(1);
+  }
+  .consent input:focus-visible ~ .consent-box {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+  .consent-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .consent-text a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 2px;
+    /* Permite clicar no link sem ativar o checkbox */
+    pointer-events: auto;
+    position: relative;
+    z-index: 1;
+  }
+  .consent-text a:hover { text-decoration-color: var(--green); }
+
+  /* ============ RESULT ============ */
+  .result-wrap { padding: 32px 0; }
+  .result-score {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+  .result-label {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .result-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(80px, 14vw, 140px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .result-tier {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--green-soft);
+    color: var(--green-hover);
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  .result-tier .dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .result-headline {
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    margin: 0 0 24px;
+  }
+  .result-body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+  .result-body + .result-body { margin-top: 0; }
+
+  .result-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 40px 0 32px;
+  }
+
+  .cta-headline {
+    font-size: clamp(26px, 3.4vw, 36px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    margin: 40px 0 20px;
+    max-width: 640px;
+  }
+
+  .result-cta-block {
+    background: var(--ink);
+    color: white;
+    padding: 36px 32px;
+    border-radius: var(--radius-lg);
+    margin-top: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-cta-block::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(0,176,80,0.25), transparent 70%);
+    pointer-events: none;
+  }
+  .result-cta-block h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.015em;
+    position: relative;
+  }
+  .result-cta-block p {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    margin: 0 0 24px;
+    line-height: 1.55;
+    position: relative;
+  }
+  .result-cta-block .btn-green {
+    position: relative;
+  }
+
+  /* ============ NAV FOOTER ============ */
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .nav-counter .current { color: var(--ink); font-weight: 700; }
+
+  /* ============ SITE FOOTER ============ */
+  .site-footer {
+    padding: 24px 32px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 640px) {
+    .site-header { padding: 20px 20px; gap: 12px; }
+    main { padding: 12px 20px 60px; }
+    .hero-meta { gap: 20px; }
+    .option { padding: 16px 18px; gap: 12px; }
+    .result-cta-block { padding: 28px 24px; }
+    .back-btn { padding: 7px 10px; margin-left: 8px; }
+    .back-btn span { display: none; }
+    .header-tag { font-size: 11px; }
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  .stagger > * { animation: fadeInUp 0.35s var(--ease) both; }
+  .stagger > *:nth-child(1) { animation-delay: 0.02s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.06s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.1s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.14s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.18s; }
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+<header class="site-header">
+  <div class="logo"><a href="https://varos.com.br" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="Varos" /></a></div>
+  <button class="back-btn" id="backBtn" aria-label="Voltar pra pergunta anterior" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    <span>Voltar</span>
+  </button>
+  <div class="header-tag" id="headerTag">Teste de QI financeiro</div>
+</header>
+
+<main id="main">
+  <!-- Conteúdo é renderizado via JS -->
+</main>
+
+<footer class="site-footer">
+  © Varos 2026 · Teste em parceria com a Formação de Consultores
+</footer>
+
+<script>
+  // ========================= META PIXEL HELPERS =========================
+  // Disparo seguro de eventos do Pixel — só dispara se fbq estiver carregado.
+  // Isso evita erro caso algum ad-blocker bloqueie o script do Facebook.
+  function pixelTrack(eventName, params) {
+    try {
+      if (typeof fbq === 'function') {
+        if (params) {
+          fbq('track', eventName, params);
+        } else {
+          fbq('track', eventName);
+        }
+        // Log local pra debug — inspecionar no console confirma que disparou
+        console.log('[Pixel]', eventName, params || '');
+      }
+    } catch (e) {
+      // Silencioso em produção. Evento perdido não deve quebrar o fluxo do quiz.
+      console.warn('Pixel track error:', e);
+    }
+  }
+
+  // ========================= STATE =========================
+  const state = {
+    step: 'landing',
+    answers: {},
+    score: 0,
+    // Pilha de navegação. Cada entrada guarda o step anterior + snapshot
+    // (score + answer) pra permitir desfazer respostas sem duplicar pontos.
+    history: [],
+  };
+
+  // Holds the currently active options context for keyboard shortcuts.
+  // Cleared on every render and whenever an option is selected.
+  let keyboardContext = null;
+
+  // Single, install-once keyboard handler. Checks keyboardContext before acting
+  // so keys don't leak between screens (which was causing form typing to bounce
+  // users back to previous screens).
+  document.addEventListener('keydown', (e) => {
+    if (!keyboardContext) return;
+    // Ignore when user is typing into a form field
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    // Don't hijack modifier combos
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    // Enter avança se houver botão "Próximo" visível e habilitado
+    if (e.key === 'Enter') {
+      const nextBtn = document.getElementById('nextBtn');
+      if (nextBtn && !nextBtn.disabled) {
+        e.preventDefault();
+        nextBtn.click();
+        return;
+      }
+    }
+
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    const k = (e.key || '').toUpperCase();
+    let idx = -1;
+    if (letters.includes(k)) idx = letters.indexOf(k);
+    else if (['1','2','3','4','5'].includes(k)) idx = parseInt(k, 10) - 1;
+    if (idx < 0 || idx >= keyboardContext.count) return;
+
+    const container = document.getElementById(keyboardContext.containerId);
+    if (!container) return;
+    const btn = container.querySelector(`.option[data-idx="${idx}"]`);
+    if (btn) btn.click();
+  });
+
+  // ========================= DATA =========================
+  const QUESTIONS = [
+    // ========== FÁCIL ==========
+    { id: 'q1', block: 'fácil', points: 4,
+      prompt: 'O CDI é:',
+      options: [
+        'Uma taxa de referência usada na maioria dos investimentos de renda fixa',
+        'Um imposto sobre investimentos',
+        'Um tipo de ação',
+        'O nome de um banco'
+      ], correct: 0 },
+    { id: 'q2', block: 'fácil', points: 4,
+      prompt: 'Se a inflação no ano foi de 5% e seu investimento rendeu 4%, você:',
+      options: [
+        'Teve lucro real',
+        'Empatou',
+        'Depende do imposto',
+        'Perdeu poder de compra'
+      ], correct: 3 },
+    { id: 'q3', block: 'fácil', points: 4,
+      prompt: 'LCI e LCA são isentas de:',
+      options: [
+        'Taxa de administração',
+        'IOF em qualquer prazo',
+        'Imposto de Renda para pessoa física',
+        'Todos os impostos'
+      ], correct: 2 },
+
+    // ========== MÉDIO ==========
+    { id: 'q4', block: 'médio', points: 6,
+      prompt: 'Quando a Selic sobe, o preço dos títulos pré-fixados que você já tem na carteira:',
+      options: [
+        'Cai',
+        'Sobe também',
+        'Fica estável',
+        'Depende do vencimento'
+      ], correct: 0 },
+    { id: 'q5', block: 'médio', points: 6,
+      prompt: 'Um fundo imobiliário que distribui R$10 por cota por ano, cotada a R$100, tem dividend yield de:',
+      options: ['1%', '10%', '100%', 'Precisa de mais informações para calcular'],
+      correct: 1 },
+    { id: 'q6', block: 'médio', points: 6,
+      prompt: 'Aplicando R$1.000 a juros compostos de 1% ao mês, em 12 meses você terá aproximadamente:',
+      options: ['R$1.120', 'R$1.100', 'R$1.127', 'R$1.200'],
+      correct: 2 },
+    { id: 'q7', block: 'médio', points: 6,
+      prompt: 'O P/L (preço/lucro) de uma ação mede:',
+      options: [
+        'Quanto a empresa distribui em dividendos',
+        'O risco da ação',
+        'A liquidez do papel',
+        'Quantos anos de lucro atual a empresa levaria para “pagar” seu preço de mercado'
+      ], correct: 3 },
+    { id: 'q8', block: 'médio', points: 6,
+      prompt: 'Um investidor com perfil conservador deve concentrar a maior parte da carteira em:',
+      options: [
+        'Ações de dividendos',
+        'Renda fixa',
+        'Fundos multimercado',
+        'Criptomoedas com menor volatilidade'
+      ], correct: 1 },
+    { id: 'q9', block: 'médio', points: 7,
+      prompt: 'O imposto de renda sobre ganho de capital em ações (fora day trade) é:',
+      options: ['15%', '10%', '20%', 'Isento sempre'],
+      correct: 0 },
+    { id: 'q10', block: 'médio', points: 7,
+      prompt: '“Duration” de um título de renda fixa representa:',
+      options: [
+        'O prazo até o vencimento',
+        'O cupom pago por ano',
+        'A sensibilidade do preço do título a variações na taxa de juros',
+        'O risco de crédito do emissor'
+      ], correct: 2 },
+
+    // ========== DIFÍCIL ==========
+    { id: 'q11', block: 'difícil', points: 8,
+      prompt: 'Se dois ativos têm correlação de -1, isso significa que:',
+      options: [
+        'Eles se movem sempre juntos',
+        'Eles não têm relação nenhuma',
+        'Um deles é derivativo do outro',
+        'Eles se movem em sentidos opostos'
+      ], correct: 3 },
+    { id: 'q12', block: 'difícil', points: 8,
+      prompt: 'Numa operação de venda a descoberto (short), o investidor ganha quando:',
+      options: [
+        'O ativo sobe',
+        'O ativo cai',
+        'O ativo paga dividendos',
+        'A volatilidade aumenta'
+      ], correct: 1 },
+    { id: 'q13', block: 'difícil', points: 8,
+      prompt: 'Marcação a mercado x marcação na curva: qual a principal diferença prática pro investidor de renda fixa?',
+      options: [
+        'Marcação a mercado mostra o valor de venda hoje; marcação na curva mostra o valor se carregado até o vencimento',
+        'Uma paga mais imposto que a outra',
+        'Só uma delas vale pra Tesouro Direto',
+        'Não existe diferença prática'
+      ], correct: 0 },
+    { id: 'q14', block: 'difícil', points: 10,
+      prompt: 'Uma empresa tem ROE de 20% e retém 100% dos lucros. A taxa de crescimento sustentável dela é aproximadamente:',
+      options: ['5%', '10%', '15%', '20%'],
+      correct: 3 },
+    { id: 'q15', block: 'difícil', points: 10,
+      prompt: 'No modelo CAPM, o beta de um ativo mede:',
+      options: [
+        'Seu retorno médio',
+        'Seu risco de crédito',
+        'Sua sensibilidade em relação ao mercado como um todo',
+        'Seu potencial de dividendos'
+      ], correct: 2 },
+  ];
+
+  const INTENTION = [
+    { id: 'renda',
+      prompt: 'Qual sua renda mensal hoje?',
+      options: ['Até R$3 mil', 'De R$3 a R$6 mil', 'De R$6 a R$10 mil', 'Acima de R$10 mil'] },
+    { id: 'situacao',
+      prompt: 'Como você trabalha hoje?',
+      options: ['CLT', 'Autônomo ou freelancer', 'Empresário', 'Desempregado ou em transição', 'Estudante'] },
+    { id: 'mercado',
+      prompt: 'Você já trabalha no mercado financeiro?',
+      options: [
+        'Sim, sou consultor ou assessor de investimentos',
+        'Sim, trabalho em banco, corretora ou gestora',
+        'Não, mas pretendo migrar pro setor',
+        'Não, só invisto meu próprio dinheiro'
+      ] },
+    { id: 'interesse',
+      prompt: 'Sabia que dá pra virar consultor de investimentos em menos de 2 meses e chegar a R$15 mil por mês em 2 anos, independente do seu resultado no teste? Quer entender como?',
+      options: [
+        'Sim, quero entender como funciona',
+        'Talvez, preciso saber mais',
+        'Não, estou aqui só pelo teste'
+      ] },
+  ];
+
+  const TIERS = [
+    {
+      min: 0, max: 30, qi: 85, name: 'Iniciante',
+      headline: 'Você está no começo, mas o ponto de partida importa menos do que a velocidade da virada.',
+      paragraphs: [
+        'Muita gente que hoje ganha mais de R$15 mil por mês como consultor começou exatamente no ponto onde você está agora. Alguns até piores.',
+        'Consultor de investimentos é a profissão que mais abriu vagas formais em 2025 no Brasil. É um dos caminhos mais rápidos pra sair do CLT e virar o jogo em 2 anos. Não precisa de experiência prévia no mercado, muito menos de rede de contatos. Você só precisa de diploma de faculdade e vontade de fazer acontecer.',
+        'A Formação de Consultores da Varos foi feita pra isso: em 2 meses, a gente pega você do zero e te prepara pra atuar. No final do treinamento, entrevista garantida pra entrar no nosso time.'
+      ]
+    },
+    {
+      min: 31, max: 55, qi: 100, name: 'Intermediário',
+      headline: 'Você está na média do investidor brasileiro. A boa notícia: a média é suficiente pra virar profissão.',
+      paragraphs: [
+        'Você entende o básico. Quem hoje ganha R$15 mil por mês como consultor de investimentos não tem muito mais conhecimento técnico que isso. O que essa pessoa tem é estrutura comercial e um método pra começar.',
+        'É aí que a maioria empaca. Você sabe o que é, mas não sabe como virar profissão.',
+        'A Formação de Consultores da Varos resolve esse pulo. 2 meses de treinamento do zero na parte comercial — prospecção, primeira reunião, precificação — consolidando sua base técnica em paralelo. No final, entrevista garantida no nosso time. Só precisa de diploma. Carteira de clientes e rede de contato a gente constrói contigo.'
+      ]
+    },
+    {
+      min: 56, max: 80, qi: 115, name: 'Avançado',
+      headline: 'Tecnicamente você já está bem acima da média. Agora só precisa dominar as outras habilidades para conquistar uma carreira de R$15 mil por mês no mercado.',
+      paragraphs: [
+        'Esse repertório já te coloca na frente de 90% dos brasileiros que investem. A pergunta que sobra é: por que esse conhecimento ainda não virou renda direta?',
+        'Tem gente ganhando mais de R$15 mil por mês com o que você já sabe. O que falta é estruturar o caminho comercial. Com a parte técnica resolvida, dá pra consolidar uma carteira de clientes em menos de 2 anos e chegar nos R$15 mil por mês (ou mais).',
+        'A Formação de Consultores da Varos foi desenhada pra esse ponto. 2 meses com foco total em comercial, prospecção e posicionamento, com entrevista garantida no final pra entrar no nosso time. Você não precisa de rede nem de experiência prévia no mercado — só de diploma e decisão.'
+      ]
+    },
+    {
+      min: 81, max: 100, qi: 130, name: 'Expert',
+      headline: 'Tecnicamente você tem repertório de quem atua no mercado há anos. Agora só precisa dominar as outras habilidades para conquistar uma carreira de R$15 mil por mês no mercado.',
+      paragraphs: [
+        'Você acertou tudo isso, sabe mais que boa parte dos consultores que estão na ativa hoje. Se ainda não ganha R$15 mil por mês com isso, o problema não é conhecimento. É ter a estrutura e o processo pra isso.',
+        'Quem chega nos R$15 mil, R$30 mil, R$50 mil por mês nessa profissão não é quem sabe mais de mercado. É quem sabe vender consultoria. Como conduzir uma primeira reunião e ganhar confiança, como precificar, como construir carteira sem rede de contato.',
+        'A Formação de Consultores da Varos cobre exatamente isso em 2 meses, com entrevista garantida com o nosso time no final. Pra alguém com seu nível técnico, o ciclo pra começar a faturar é o mais curto possível. Não precisa de rede nem experiência prévia — só diploma e decisão.'
+      ]
+    },
+  ];
+
+  const FORMACAO_URL = 'https://varos.com.br/formacao-de-consultores/vsl/b?utm_source=quiz&utm_medium=resultado&utm_campaign=qi_financeiro';
+
+  // ========================= ROUTER =========================
+  const $main = document.getElementById('main');
+  const $progress = document.getElementById('progressFill');
+  const $headerTag = document.getElementById('headerTag');
+
+  function totalSteps() {
+    // 2 qualifiers + 15 questions + 1 bridge + 4 intention + 1 capture = 23 steps
+    return 23;
+  }
+
+  function currentStepIndex() {
+    const s = state.step;
+    if (s === 'landing' || s.startsWith('exit-')) return 0;
+    if (s === 'qualifier-age') return 1;
+    if (s === 'qualifier-diploma') return 2;
+    if (s.startsWith('q')) return 2 + parseInt(s.slice(1), 10);
+    if (s === 'bridge') return 18;
+    if (s === 'int-renda') return 19;
+    if (s === 'int-situacao') return 20;
+    if (s === 'int-mercado') return 21;
+    if (s === 'int-interesse') return 22;
+    if (s === 'capture') return 23;
+    if (s === 'result') return 23;
+    return 0;
+  }
+
+  function updateProgress() {
+    const pct = (currentStepIndex() / totalSteps()) * 100;
+    $progress.style.width = pct + '%';
+  }
+
+  function setHeaderTag(txt) { $headerTag.textContent = txt; }
+
+  // Steps onde o botão Voltar aparece. Qualifier, perguntas técnicas e perfil.
+  // NÃO aparece em: landing, telas de exit, bridge, capture, result.
+  function canGoBack() {
+    const s = state.step;
+    if (s === 'landing' || s.startsWith('exit-')) return false;
+    if (s === 'bridge' || s === 'capture' || s === 'result') return false;
+    return state.history.length > 0;
+  }
+
+  // Atualiza visibilidade do botão Voltar conforme o step atual
+  function updateBackButton() {
+    const btn = document.getElementById('backBtn');
+    if (!btn) return;
+    btn.hidden = !canGoBack();
+  }
+
+  function go(step, snapshot) {
+    // Empilha snapshot do estado. Se não for fornecido, usa o estado atual —
+    // mas isso só funciona bem quando o caller não alterou score/answers antes
+    // de chamar go(). Perguntas técnicas/perfil DEVEM passar snapshot explícito
+    // (capturado antes de mutar state) pra o rollback funcionar.
+    state.history.push(snapshot || {
+      step: state.step,
+      score: state.score,
+      answers: { ...state.answers },
+    });
+    state.step = step;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Volta pro step anterior, restaurando score e answers.
+  // Isso reverte automaticamente a pontuação de perguntas técnicas
+  // e qualquer resposta de perfil que tenha sido registrada.
+  function goBack() {
+    if (state.history.length === 0) return;
+    const prev = state.history.pop();
+    state.step = prev.step;
+    state.score = prev.score;
+    state.answers = prev.answers;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Reset completo do histórico (usado no botão "Refazer o teste")
+  function resetHistory() {
+    state.history = [];
+  }
+
+  // ========================= RENDER FUNCTIONS =========================
+  function render() {
+    updateProgress();
+    updateBackButton();
+    // Reset keyboard context — renderOptions will re-set it if the new screen has options.
+    // This prevents old screens' options from being triggered after transition.
+    keyboardContext = null;
+    const s = state.step;
+    if (s === 'landing') return renderLanding();
+    if (s === 'qualifier-age') return renderQualifierAge();
+    if (s === 'qualifier-diploma') return renderQualifierDiploma();
+    if (s === 'exit-age') return renderExitAge();
+    if (s === 'exit-diploma') return renderExitDiploma();
+    if (s.startsWith('q')) return renderQuestion(parseInt(s.slice(1), 10) - 1);
+    if (s === 'int-renda') return renderIntention(0);
+    if (s === 'int-situacao') return renderIntention(1);
+    if (s === 'int-mercado') return renderIntention(2);
+    if (s === 'int-interesse') return renderIntention(3);
+    if (s === 'bridge') return renderBridge();
+    if (s === 'capture') return renderCapture();
+    if (s === 'result') return renderResult();
+  }
+
+  function renderLanding() {
+    setHeaderTag('Teste gratuito');
+    $main.innerHTML = `
+      <section class="screen">
+        <div class="eyebrow">15 perguntas · 3 minutos</div>
+        <h1 class="display">
+          Teste de QI para o <em>mercado financeiro</em>
+        </h1>
+        <p class="lead">
+          15 perguntas rápidas. No final você vê seu nível no mercado e como chegar a <strong class="lead-highlight">R$15 mil por mês em 2 anos</strong> como consultor.
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-value">15</span>
+            <span class="hero-meta-label">perguntas</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-value">~3 min</span>
+            <span class="hero-meta-label">de duração</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-value">100%</span>
+            <span class="hero-meta-label">gratuito</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="start">
+          Começar o teste
+          <span class="arrow">→</span>
+        </button>
+      </section>
+    `;
+    document.getElementById('start').addEventListener('click', () => {
+      pixelTrack('ViewContent', {
+        content_name: 'Quiz QI Financeiro',
+        content_category: 'quiz_start'
+      });
+      go('qualifier-age');
+    });
+  }
+
+  function renderQualifierAge() {
+    setHeaderTag('Qualificação · 1 de 2');
+    const options = ['Menos de 18', '18 a 24', '25 a 34', '35 a 44', '45 ou mais'];
+    $main.innerHTML = `
+      <section class="screen">
+        <div class="q-meta">
+          <span class="q-num">01</span>
+          <span class="q-sep"></span>
+          <span>Antes de começar</span>
+        </div>
+        <h2 class="question">Quantos anos você tem?</h2>
+        <div class="options stagger" id="options"></div>
+      </section>
+    `;
+    renderOptions('options', options, (idx) => {
+      const snapshot = {
+        step: state.step,
+        score: state.score,
+        answers: { ...state.answers },
+      };
+      state.answers.age = options[idx];
+      if (idx === 0) return go('exit-age', snapshot);
+      go('qualifier-diploma', snapshot);
+    });
+  }
+
+  function renderQualifierDiploma() {
+    setHeaderTag('Qualificação · 2 de 2');
+    const options = ['Sim, já tenho', 'Estou cursando agora', 'Não tenho e não estou cursando'];
+    $main.innerHTML = `
+      <section class="screen">
+        <div class="q-meta">
+          <span class="q-num">02</span>
+          <span class="q-sep"></span>
+          <span>Antes de começar</span>
+        </div>
+        <h2 class="question">Você tem diploma de faculdade?</h2>
+        <div class="options stagger" id="options"></div>
+      </section>
+    `;
+    renderOptions('options', options, (idx) => {
+      const snapshot = {
+        step: state.step,
+        score: state.score,
+        answers: { ...state.answers },
+      };
+      state.answers.diploma = options[idx];
+      if (idx === 2) return go('exit-diploma', snapshot);
+      go('q1', snapshot);
+    });
+  }
+
+  function renderExitAge() {
+    setHeaderTag('Atenção');
+    $main.innerHTML = `
+      <section class="screen exit">
+        <div class="exit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+          </svg>
+        </div>
+        <h2>A gente se vê daqui a pouco.</h2>
+        <p>A profissão de consultor de investimentos exige maioridade pela CVM. Te vejo aqui quando completar 18.</p>
+        <p>Enquanto isso, <strong>segue o Leandro no Instagram</strong> pra acompanhar conteúdo gratuito de mercado.</p>
+        <div class="exit-actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/leandro.varos/" target="_blank" rel="noopener">
+            Seguir no Instagram
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderExitDiploma() {
+    setHeaderTag('Atenção');
+    $main.innerHTML = `
+      <section class="screen exit">
+        <div class="exit-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+          </svg>
+        </div>
+        <h2>Fica pra próxima.</h2>
+        <p>Infelizmente, pra realizar esse teste seria necessário ter escolaridade superior — é um pré-requisito da profissão de consultor de investimentos no Brasil.</p>
+        <p>Enquanto isso, <strong>segue o Leandro no Instagram</strong> pra acompanhar conteúdo gratuito de mercado.</p>
+        <div class="exit-actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/leandro.varos/" target="_blank" rel="noopener">
+            Seguir no Instagram
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderQuestion(index) {
+    const q = QUESTIONS[index];
+    const num = String(index + 1).padStart(2, '0');
+    const total = QUESTIONS.length;
+    setHeaderTag(`Pergunta ${index + 1} de ${total}`);
+
+    $main.innerHTML = `
+      <section class="screen">
+        <div class="q-meta">
+          <span class="q-num">${num} / ${total}</span>
+          <span class="q-sep"></span>
+          <span>${q.points} pontos</span>
+        </div>
+        <h2 class="question">${q.prompt}</h2>
+        <div class="options stagger" id="options"></div>
+      </section>
+    `;
+    renderOptions('options', q.options, (idx) => {
+      // Captura snapshot do estado ANTES de aplicar a resposta.
+      // Isso garante que voltar reverte corretamente o ponto somado.
+      const snapshot = {
+        step: state.step,
+        score: state.score,
+        answers: { ...state.answers },
+      };
+
+      state.answers[q.id] = idx;
+      if (idx === q.correct) state.score += q.points;
+
+      if (index + 1 < QUESTIONS.length) {
+        go('q' + (index + 2), snapshot);
+      } else {
+        go('bridge', snapshot);
+      }
+    });
+  }
+
+  function renderIntention(index) {
+    const q = INTENTION[index];
+    setHeaderTag(`Perfil · ${index + 1} de ${INTENTION.length}`);
+    $main.innerHTML = `
+      <section class="screen">
+        <div class="q-meta">
+          <span class="q-num">${String(index + 1).padStart(2,'0')} / ${String(INTENTION.length).padStart(2,'0')}</span>
+          <span class="q-sep"></span>
+          <span>Sobre você</span>
+        </div>
+        <h2 class="question">${q.prompt}</h2>
+        <div class="options stagger" id="options"></div>
+      </section>
+    `;
+    renderOptions('options', q.options, (idx) => {
+      // Snapshot antes de salvar a resposta, pra Voltar restaurar o state
+      // sem essa nova answer.
+      const snapshot = {
+        step: state.step,
+        score: state.score,
+        answers: { ...state.answers },
+      };
+      state.answers[q.id] = q.options[idx];
+      const next = ['int-situacao', 'int-mercado', 'int-interesse', 'capture'][index];
+      go(next, snapshot);
+    });
+  }
+
+  function renderBridge() {
+    setHeaderTag('Quiz concluído');
+    $main.innerHTML = `
+      <section class="screen">
+        <div class="bridge">
+          <div class="bridge-check">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="eyebrow" style="margin-bottom:14px">Você terminou o quiz</div>
+          <h1 class="display" style="font-size:clamp(32px,4.6vw,48px)">
+            Seu QI já está <em>calculado</em>.
+          </h1>
+          <p class="lead">
+            Antes de te mostrar o resultado, preciso de mais umas respostas rápidas e seu contato pra mandar o relatório completo.
+          </p>
+          <button class="btn btn-primary" id="goCapture">
+            Continuar
+            <span class="arrow">→</span>
+          </button>
+          <p class="bridge-micro">4 perguntas + nome, email e WhatsApp. Dá pra fazer em 1 minuto.</p>
+        </div>
+      </section>
+    `;
+    document.getElementById('goCapture').addEventListener('click', () => go('int-renda'));
+  }
+
+  function renderCapture() {
+    setHeaderTag('Último passo');
+    $main.innerHTML = `
+      <section class="screen">
+        <div class="eyebrow">Último passo</div>
+        <h1 class="display" style="font-size:clamp(28px,4vw,42px)">Onde eu te mando o resultado?</h1>
+        <p class="lead">Além do seu QI, mando um passo a passo de como chegar aos R$15 mil por mês como consultor no seu email e no WhatsApp.</p>
+        <form class="form" id="captureForm" novalidate>
+          <div class="field">
+            <label for="name">Nome</label>
+            <input id="name" name="name" type="text" required placeholder="Como você se chama?" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="seuemail@dominio.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="whatsapp">WhatsApp (com DDD)</label>
+            <input id="whatsapp" name="whatsapp" type="tel" required placeholder="(00) 00000-0000" autocomplete="tel" />
+          </div>
+          <div class="consent-group">
+            <label class="consent">
+              <input id="consent" type="checkbox" required />
+              <span class="consent-box"></span>
+              <span class="consent-text">
+                Li e aceito a <a href="https://varos.com.br/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade</a>. Uso seus dados só pra te mandar o resultado e conteúdo relacionado. Não passo pra ninguém.
+              </span>
+            </label>
+          </div>
+          <button class="btn btn-green" type="submit" style="margin-top:8px;align-self:flex-start">
+            Ver meu resultado
+            <span class="arrow">→</span>
+          </button>
+        </form>
+      </section>
+    `;
+    document.getElementById('captureForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const nameEl = document.getElementById('name');
+      const emailEl = document.getElementById('email');
+      const whatsEl = document.getElementById('whatsapp');
+      const consentEl = document.getElementById('consent');
+
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      // Valida consent explicitamente (novalidate no form desliga check nativo)
+      if (!consentEl.checked) {
+        consentEl.focus();
+        // Destaca o checkbox rapidamente pra sinalizar
+        const box = document.querySelector('.consent-box');
+        if (box) {
+          box.style.borderColor = 'var(--red)';
+          setTimeout(() => { box.style.borderColor = ''; }, 1800);
+        }
+        return;
+      }
+
+      state.answers.name = nameEl.value.trim();
+      state.answers.email = emailEl.value.trim();
+      state.answers.whatsapp = whatsEl.value.trim();
+
+      // Calcula tier aqui pra incluir no evento do Pixel
+      const tier = TIERS.find(t => state.score >= t.min && state.score <= t.max);
+
+      // ===== META PIXEL: EVENTO LEAD =====
+      // Este é o evento de conversão principal. É o que o algoritmo do Meta
+      // vai usar pra otimizar campanhas de tráfego pago.
+      pixelTrack('Lead', {
+        content_name: 'Quiz QI Financeiro',
+        content_category: tier ? tier.name : 'desconhecido',
+        value: tier ? tier.qi : 0,
+        currency: 'BRL',
+        // Parâmetros customizados — usáveis pra criar públicos segmentados
+        qi_score: state.score,
+        qi_tier: tier ? tier.name : 'desconhecido',
+        qi_number: tier ? tier.qi : 0,
+        renda: state.answers.renda || '',
+        situacao: state.answers.situacao || '',
+        mercado: state.answers.mercado || '',
+        interesse: state.answers.interesse || '',
+        age_range: state.answers.age || ''
+      });
+
+      // Payload estruturado pra enviar pro ActiveCampaign via serverless function
+      const payload = {
+        // Dados pessoais
+        name: state.answers.name,
+        email: state.answers.email,
+        whatsapp: state.answers.whatsapp,
+        // Resultado do quiz
+        qi_score: state.score,
+        qi_tier: tier ? tier.name : null,
+        qi_number: tier ? tier.qi : null,
+        // Dados de qualificação (valores exatos conforme INTENTION)
+        renda: state.answers.renda || '',
+        situacao: state.answers.situacao || '',
+        mercado: state.answers.mercado || '',
+        interesse: state.answers.interesse || '',
+        age_range: state.answers.age || '',
+        // Metadata
+        timestamp: new Date().toISOString(),
+        utm: Object.fromEntries(new URLSearchParams(window.location.search)),
+      };
+
+      console.log('Enviando lead pro ActiveCampaign:', payload);
+
+      // Envia pra serverless function. Não bloqueia a UI —
+      // se falhar, loga mas não trava o fluxo do usuário.
+      // O navegador segue pra tela de resultado enquanto a função roda no servidor.
+      fetch('/api/quiz-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then(r => r.ok ? r.json() : Promise.reject(r.statusText))
+        .then(data => console.log('Lead registrado:', data))
+        .catch(err => console.warn('Falha ao registrar lead (não impede o fluxo):', err));
+
+      go('result');
+    });
+  }
+
+  function renderResult() {
+    setHeaderTag('Seu resultado');
+    const tier = TIERS.find(t => state.score >= t.min && state.score <= t.max);
+    const firstName = (state.answers.name || '').split(' ')[0];
+
+    // ===== META PIXEL: COMPLETE REGISTRATION =====
+    // Dispara quando o lead chega no resultado final do quiz.
+    // Útil pra criar público "completou o quiz" e fazer retargeting.
+    pixelTrack('CompleteRegistration', {
+      content_name: 'Quiz QI Financeiro - Resultado',
+      status: 'completed',
+      value: tier ? tier.qi : 0,
+      currency: 'BRL',
+      qi_tier: tier ? tier.name : 'desconhecido',
+      qi_number: tier ? tier.qi : 0
+    });
+
+    $main.innerHTML = `
+      <section class="screen screen-wide">
+        <div class="result-wrap">
+          <div class="result-label">${firstName ? firstName + ', seu QI financeiro é' : 'Seu QI financeiro'}</div>
+          <div class="result-score">
+            <div class="result-number" id="scoreNum">0</div>
+          </div>
+          <div class="result-tier">
+            <span class="dot"></span>
+            <span>Nível ${tier.name}</span>
+          </div>
+          <h2 class="result-headline">${tier.headline}</h2>
+          ${tier.paragraphs.map(p => `<p class="result-body">${p}</p>`).join('')}
+
+          <div class="cta-headline">
+            Quer ganhar mais de R$15 mil por mês com o mercado financeiro?
+          </div>
+          <div class="result-cta-block">
+            <h3>Formação de Consultores Varos</h3>
+            <p>2 meses de treinamento do zero. Entrevista garantida com o nosso time no final. Único requisito: diploma de faculdade.</p>
+            <a class="btn btn-green" id="ctaFormacao" href="${FORMACAO_URL}" target="_blank" rel="noopener">
+              Conhecer a Formação
+              <span class="arrow">→</span>
+            </a>
+          </div>
+
+          <div class="result-divider"></div>
+          <button class="btn-ghost" id="restart">← Refazer o teste</button>
+        </div>
+      </section>
+    `;
+
+    // Animate the number counting up
+    animateNumber(document.getElementById('scoreNum'), 0, tier.qi, 1200);
+
+    // ===== META PIXEL: INITIATE CHECKOUT =====
+    // Dispara quando o lead clica em "Conhecer a Formação".
+    // Esse é o sinal mais forte de intenção de compra — usar como evento de
+    // otimização quando a campanha escalar.
+    document.getElementById('ctaFormacao').addEventListener('click', () => {
+      pixelTrack('InitiateCheckout', {
+        content_name: 'Formação de Consultores Varos',
+        content_category: tier ? tier.name : 'desconhecido',
+        value: tier ? tier.qi : 0,
+        currency: 'BRL',
+        qi_tier: tier ? tier.name : 'desconhecido',
+        qi_number: tier ? tier.qi : 0
+      });
+    });
+
+    document.getElementById('restart').addEventListener('click', () => {
+      state.answers = {};
+      state.score = 0;
+      // Zera o histórico antes de ir pra landing.
+      // Senão o botão Voltar aparece na landing remontada (bug visual).
+      resetHistory();
+      // Vai pra landing SEM empilhar (atribuição direta + render).
+      state.step = 'landing';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ========================= HELPERS =========================
+  function renderOptions(containerId, options, onSelect) {
+    const container = document.getElementById(containerId);
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    container.innerHTML = options.map((opt, i) => `
+      <button class="option" data-idx="${i}">
+        <span class="option-letter">${letters[i]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join('');
+
+    // Cria barra de ação (botão Próximo) abaixo das opções.
+    // Começa escondida; aparece quando o usuário seleciona algo.
+    const actionBar = document.createElement('div');
+    actionBar.className = 'options-action';
+    actionBar.innerHTML = `
+      <button class="btn btn-primary btn-next" id="nextBtn" disabled>
+        Próximo
+        <span class="arrow">→</span>
+      </button>
+    `;
+    container.insertAdjacentElement('afterend', actionBar);
+
+    const nextBtn = actionBar.querySelector('#nextBtn');
+    let selectedIdx = null;
+
+    const handleSelect = (btn) => {
+      keyboardContext = null; // desabilita atalhos enquanto processa
+      container.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedIdx = parseInt(btn.dataset.idx, 10);
+      nextBtn.disabled = false;
+      actionBar.classList.add('visible');
+      // Re-registra contexto de teclado — agora Enter dispara o botão Próximo
+      keyboardContext = { containerId, count: options.length };
+    };
+
+    container.querySelectorAll('.option').forEach(btn => {
+      btn.addEventListener('click', () => handleSelect(btn));
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (selectedIdx === null) return;
+      keyboardContext = null;
+      nextBtn.disabled = true;
+      onSelect(selectedIdx);
+    });
+
+    // Registra contexto de teclado. Enter avança se houver seleção.
+    keyboardContext = { containerId, count: options.length };
+  }
+
+  function animateNumber(el, from, to, durationMs) {
+    const start = performance.now();
+    const diff = to - from;
+    function tick(now) {
+      const t = Math.min(1, (now - start) / durationMs);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      const value = Math.round(from + diff * eased);
+      el.textContent = value;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ========================= BOOT =========================
+  // Conecta o botão Voltar uma única vez. Handler chama goBack() que pop
+  // o histórico e restaura state.score/answers/step do snapshot anterior.
+  document.getElementById('backBtn').addEventListener('click', goBack);
+
+  render();
+</script>
+
+</body>
+</html>
